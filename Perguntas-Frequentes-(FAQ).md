@@ -18,7 +18,7 @@ Não. `fflush(stdin)` não é portável em C. Prefira leituras controladas com `
 
 ---
 
-## Como evitar vazamento de memoria?
+## Como evitar vazamento de memória?
 
 Todo nó alocado deve ser liberado com `free`. Isso deve ocorrer especialmente ao remover elementos, reinicializar estruturas, limpar pilhas/filas/listas e antes de encerrar o programa.
 
@@ -42,6 +42,6 @@ Sim. Cada programa deve tentar carregar o arquivo CSV correspondente ao iniciar.
 
 ---
 
-## O que acontece se eu escolher uma funcionalidade extra, mas uma obrigatoria estiver com erro?
+## O que acontece se eu escolher uma funcionalidade extra, mas uma obrigatória estiver com erro?
 
 As funcionalidades obrigatórias têm prioridade na avaliação. Extras não compensam ausência ou falha grave em requisitos obrigatórios.

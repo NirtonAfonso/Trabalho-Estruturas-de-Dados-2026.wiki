@@ -2,6 +2,8 @@
 
 Esta página reúne referências para revisar linguagem C, ponteiros, alocação dinâmica e estruturas de dados.
 
+Use estes materiais como apoio. Eles não substituem as aulas nem as orientações da Wiki, mas ajudam bastante quando surgir dúvida sobre ponteiros, `struct`, `malloc`, `free`, listas, pilhas ou filas.
+
 ---
 
 ## Livros
@@ -19,10 +21,12 @@ Sugestões de canais e buscas:
 
 - Canal "Programe seu futuro" - Playlist "Estruturas de Dados em C".
 - Canal "De Aluno para Aluno" - Vídeos sobre `malloc` e `free`.
-- Canal "Linguagem C Programacao" - Aulas sobre Listas Encadeadas, Pilhas e Filas.
+- Canal "Linguagem C Programação" - Aulas sobre Listas Encadeadas, Pilhas e Filas.
 - Pesquisar por: "Lista encadeada em C explicação completa".
-- Pesquisar por: "Pilha dinamica em C passo a passo".
+- Pesquisar por: "Pilha dinâmica em C passo a passo".
 - Pesquisar por: "Fila circular encadeada em C".
+- Pesquisar por: "malloc e free em C exemplos".
+- Pesquisar por: "struct e ponteiros em C".
 
 ---
 
@@ -30,15 +34,17 @@ Sugestões de canais e buscas:
 
 - GeeksforGeeks: Linked List, Stack, Queue em C.
 - TutorialsPoint: Data Structures Using C.
-- Documentacao do GCC.
-- Referencias sobre C99 e boas praticas de compilacao com `-Wall` e `-pedantic`.
+- Documentação do GCC.
+- Referências sobre C99 e boas práticas de compilação com `-Wall` e `-pedantic`.
 
 ---
 
 ## Dicas de Estudo
 
 - Comece desenhando a estrutura antes de codificar.
-- Teste uma operacao por vez.
+- Teste uma operação por vez.
 - Use mensagens claras no menu.
 - Valide entradas antes de inserir dados na estrutura.
 - Sempre confira se cada `malloc` possui um `free` correspondente.
+- Explique seu código para outra pessoa; se você consegue explicar, provavelmente entendeu melhor.
+- Faça pequenos testes antes de juntar tudo no menu final.

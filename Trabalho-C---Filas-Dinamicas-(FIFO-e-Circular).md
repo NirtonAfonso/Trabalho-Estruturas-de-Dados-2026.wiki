@@ -1,83 +1,135 @@
 # Trabalho C – Filas Dinâmicas (FIFO e Circular)
 
-## Descrição Geral
+## Visão Geral
 
-O aluno deve implementar **duas filas** totalmente dinâmicas:
+Neste trabalho, você deverá implementar filas dinâmicas em linguagem C. A fila é uma estrutura em que o primeiro elemento a entrar é o primeiro a sair. Esse comportamento é conhecido como **FIFO**, do inglês *First In, First Out*.
 
-- **Fila simples:** encadeada, com ponteiros `inicio` e `fim`.
-- **Fila circular:** encadeada em anel, em que o último nó aponta para o primeiro e um ponteiro `fim` aponta para o último elemento.
+Além da fila simples, este trabalho exige o uso de **fila circular encadeada**. Isso significa que a estrutura deve ser feita com nós ligados por ponteiros, e não com vetor circular.
 
-Todos os nós devem ser alocados com `malloc` e liberados com `free`.
+O objetivo principal é praticar:
+
+- inserção no fim da fila;
+- remoção do início da fila;
+- consulta do próximo elemento;
+- controle de ponteiros `inicio` e `fim`;
+- fila circular encadeada;
+- atendimento por prioridade ou rotação;
+- salvamento e carregamento em CSV.
 
 ---
 
-## Temas Disponíveis
+## Antes de Escolher o Tema
 
-Escolha **um** dos três temas abaixo.
+Este trabalho costuma ser o mais exigente, porque envolve mais cuidado com ponteiros e, em alguns temas, mais de uma fila.
+
+- Se você quer simular atendimento com duas filas e regra de prioridade, escolha **C1 - Atendimento Bancário**.
+- Se você quer um tema mais direto sobre prioridade, escolha **C2 - Fila de Impressão**.
+- Se você quer trabalhar com rotação real em fila circular, escolha **C3 - Escalonador de Processos (Round-Robin)**.
+
+Leia cada tema antes de decidir. A escolha deve considerar não apenas o assunto, mas também a estrutura exigida.
 
 ---
 
 ## Tema C1 – Atendimento Bancário
 
-### Campos do registro
+### Ideia do Tema
+
+Você irá simular um sistema de atendimento bancário com senhas normais e preferenciais. O programa deverá manter duas filas:
+
+- uma fila normal dinâmica simples;
+- uma fila preferencial circular encadeada.
+
+Este tema é interessante porque combina duas estruturas e exige uma regra clara para decidir quem será atendido primeiro.
+
+### Campos do Registro
 
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `senha` | `int` | Senha de atendimento |
 | `tipo` | `char` | `N` para normal ou `P` para preferencial |
-| `horario` | `char[20]` | Horario de chegada |
+| `horario` | `char[20]` | Horário de chegada |
 
-### Estruturas
+### Estruturas Exigidas
 
-- Fila normal dinamica simples para senhas normais.
+- Fila normal dinâmica simples para senhas normais.
 - Fila preferencial circular encadeada para senhas preferenciais.
 
-### Regra de atendimento
+### Regra de Atendimento
 
-Chamar 2 senhas normais para cada 1 senha preferencial, ou implementar uma regra configuravel.
+A regra sugerida é chamar 2 senhas normais para cada 1 senha preferencial. Também é permitido implementar uma regra configurável, desde que ela esteja clara no menu e no relatório.
 
-### Operações
+### Operações Esperadas
 
 - Gerar senha e enfileirar na fila correta.
-- Chamar proximo obedecendo a regra de prioridade.
-- Exibir filas.
+- Chamar próximo respeitando a regra de atendimento.
+- Exibir as duas filas.
 - Buscar senha.
 - Cancelar senha.
+
+### Exemplo de Fluxo
+
+```text
+Entram: N1, N2, P3, N4, P5
+Atendimento sugerido: N1, N2, P3, N4, P5
+```
+
+Se uma das filas estiver vazia, o programa deve continuar atendendo pela fila que ainda tiver elementos.
 
 ---
 
 ## Tema C2 – Fila de Impressão
 
-### Campos do registro
+### Ideia do Tema
+
+Você irá simular uma fila de impressão com trabalhos normais e prioritários. Trabalhos prioritários devem ser processados antes dos normais.
+
+Este tema é uma boa escolha para quem quer implementar duas filas com uma regra de atendimento mais simples do que a do banco.
+
+### Campos do Registro
 
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | `int` | Identificador do trabalho de impressão |
 | `arquivo` | `char[50]` | Nome do arquivo |
-| `paginas` | `int` | Quantidade de paginas |
-| `tipo` | `char` | `N` para normal ou `P` para prioritario |
+| `paginas` | `int` | Quantidade de páginas |
+| `tipo` | `char` | `N` para normal ou `P` para prioritário |
 
-### Estruturas
+### Estruturas Exigidas
 
-- Fila normal dinamica.
-- Fila prioritaria circular encadeada.
+- Fila normal dinâmica.
+- Fila prioritária circular encadeada.
 
-### Regra de atendimento
+### Regra de Atendimento
 
-Atender sempre um trabalho prioritario se existir. Se nao houver prioritario, atender um trabalho normal.
+Sempre processe um trabalho prioritário se existir. Se não houver trabalho prioritário, processe um trabalho normal.
 
-### Operações
+### Operações Esperadas
 
 - Enfileirar trabalho.
-- Processar proximo, exibindo detalhes e removendo da fila.
+- Processar próximo, exibindo os detalhes e removendo da fila.
 - Listar ambas as filas.
+- Buscar trabalho por ID.
 - Cancelar trabalho.
+
+### Exemplo de Fluxo
+
+```text
+Fila normal: arquivo_a.pdf, arquivo_b.pdf
+Fila prioritária: contrato.pdf
+Próximo processado: contrato.pdf
+```
 
 ---
 
 ## Tema C3 – Escalonador de Processos (Round-Robin)
 
-### Campos do registro
+### Ideia do Tema
+
+Você irá simular um escalonador de processos usando Round-Robin. Nesse modelo, cada processo recebe um pequeno tempo de execução chamado `quantum`. Se o processo não terminar nesse tempo, ele volta para o fim da fila circular.
+
+Este tema é uma boa escolha para quem quer entender melhor a utilidade prática da fila circular.
+
+### Campos do Registro
 
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
@@ -86,20 +138,37 @@ Atender sempre um trabalho prioritario se existir. Se nao houver prioritario, at
 | `prioridade` | `int` | Prioridade do processo |
 | `tempoRestante` | `int` | Tempo restante de execução |
 
-### Estrutura
+### Estrutura Exigida
 
-- Fila circular encadeada unica.
+- Fila circular encadeada única.
 
 ### Funcionamento
 
-O escalonador percorre a fila circular, executando cada processo por um quantum fixo, por exemplo, 2 unidades de tempo. Apos o quantum, se o processo ainda tiver tempo restante, ele volta ao fim da fila. Se terminar, ele e removido.
+O escalonador percorre a fila circular executando cada processo por um quantum fixo, por exemplo, 2 unidades de tempo.
 
-### Operacoes
+Depois da execução:
+
+- se o processo ainda tiver tempo restante, ele volta para a fila;
+- se o processo terminar, ele é removido e sua memória deve ser liberada.
+
+### Operações Esperadas
 
 - Adicionar processo.
-- Executar proximo e simular o quantum.
+- Executar próximo e simular o quantum.
 - Listar fila de prontos.
+- Consultar próximo processo.
 - Remover processo, simulando matar o processo.
+
+### Exemplo de Fluxo
+
+```text
+Processo P1: tempo 5
+Quantum: 2
+
+Primeira execução: P1 fica com tempo 3
+Segunda execução: P1 fica com tempo 1
+Terceira execução: P1 termina e sai da fila
+```
 
 ---
 
@@ -113,7 +182,23 @@ O programa deve implementar:
 - `Listar`: exibir toda a fila.
 - `Salvar CSV`: gravar os dados atuais em arquivo.
 - `Carregar CSV`: reconstruir a fila a partir do arquivo.
-- Menu interativo.
+- Menu interativo com opções numéricas.
+- Liberação completa da memória antes de sair.
+
+---
+
+## Roteiro Sugerido de Implementação
+
+1. Implemente primeiro uma fila simples com `inicio` e `fim`.
+2. Teste enfileirar, desenfileirar e listar.
+3. Implemente a fila circular encadeada.
+4. Teste os casos de fila vazia, fila com um elemento e fila com vários elementos.
+5. Adapte a estrutura ao tema escolhido.
+6. Implemente busca e cancelamento.
+7. Implemente salvar em CSV.
+8. Implemente carregar do CSV.
+9. Teste a regra de atendimento ou rotação.
+10. Revise a liberação de memória.
 
 ---
 
@@ -132,9 +217,10 @@ senha;tipo;horario
 
 - Estatísticas de atendimento, como total atendido e tempo médio de espera.
 - Salvar o estado das duas filas em arquivos separados.
-- Salvar o estado das duas filas em uma unica secao estruturada.
+- Salvar o estado das duas filas em uma única seção estruturada.
 - Configuração da proporção de prioridade no menu.
-- Confirmacao antes de cancelar senhas ou trabalhos.
+- Confirmação antes de cancelar senhas, processos ou trabalhos.
+- Relatório simples de atendimentos ou execuções realizadas.
 
 ---
 
@@ -143,3 +229,5 @@ senha;tipo;horario
 - A fila circular deve ser encadeada, não baseada em vetor.
 - O último nó da fila circular deve apontar para o primeiro.
 - Ao remover elementos, atualize corretamente os ponteiros `inicio`, `fim` e os enlaces circulares.
+- Teste o comportamento quando a fila estiver vazia.
+- Teste também o caso em que a fila circular possui apenas um nó.
