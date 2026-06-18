@@ -1,25 +1,35 @@
-# Trabalho A – Listas Encadeadas Dinâmicas
+# Trabalho A – Listas Simples
 
 ## Visão Geral
 
-Neste trabalho, você deverá implementar uma **lista encadeada dinâmica** em linguagem C. A lista será formada por nós ligados por ponteiros, e cada nó deverá guardar um registro do tema escolhido.
+Neste trabalho, você deverá implementar uma **lista simples** em linguagem C usando vetor de `struct`.
 
-A lista deve ser criada manualmente, usando `struct`, ponteiros, `malloc` e `free`. Não é permitido substituir a estrutura por vetor, matriz ou biblioteca pronta.
+A lista representa um conjunto de registros armazenados em sequência. Para controlar quantos registros existem, use uma variável como `quantidade`.
+
+Modelo geral:
+
+```c
+#define MAX 100
+
+Registro lista[MAX];
+int quantidade = 0;
+```
 
 O objetivo principal é praticar:
 
-- criação e remoção de nós;
-- encadeamento entre elementos;
+- criação de registros com `struct`;
+- inserção em vetor;
 - busca por uma chave;
 - edição de dados;
-- exclusão sem perder o restante da lista;
+- exclusão com reorganização dos elementos;
+- listagem;
 - salvamento e carregamento em arquivo CSV.
 
 ---
 
 ## Antes de Escolher o Tema
 
-Escolha um tema que você consiga entender bem e explicar depois. Todos os temas usam lista encadeada, mas cada um enfatiza uma habilidade diferente.
+Escolha um tema que você consiga entender bem e explicar depois. Todos os temas usam lista simples, mas cada um enfatiza uma habilidade diferente.
 
 - Se você quer começar por uma ideia mais intuitiva, escolha **A1 - Playlist de Músicas**.
 - Se você quer praticar lista ordenada por chave numérica, escolha **A2 - Controle de Estoque**.
@@ -33,7 +43,7 @@ Não existe tema "melhor". O melhor tema é aquele que você consegue implementa
 
 ### Ideia do Tema
 
-Você irá simular uma playlist. Cada música cadastrada será um nó da lista. O programa deverá permitir cadastrar músicas, buscar por ID, editar informações, excluir uma música e listar a playlist.
+Você irá simular uma playlist. Cada música cadastrada será um registro do vetor. O programa deverá permitir cadastrar músicas, buscar por ID, editar informações, excluir uma música e listar a playlist.
 
 Este é um tema bom para quem quer trabalhar com uma lista mais livre, sem obrigação de manter os registros ordenados por um campo específico.
 
@@ -52,14 +62,14 @@ Este é um tema bom para quem quer trabalhar com uma lista mais livre, sem obrig
 - O `id` deve ser único.
 - O programa deve impedir o cadastro de duas músicas com o mesmo `id`.
 - A lista pode ser mantida na ordem de cadastro.
-- Como extra, você pode implementar lista duplamente encadeada para permitir navegação para frente e para trás.
+- Ao excluir uma música, os elementos posteriores devem ser deslocados para ocupar o espaço vazio.
 
 ### Exemplo de Uso Esperado
 
 1. O usuário escolhe a opção de inserir música.
 2. O programa pede ID, título, artista, duração e gênero.
 3. O programa verifica se o ID já existe.
-4. Se não existir, cria um novo nó e insere na lista.
+4. Se não existir e houver espaço no vetor, insere o registro.
 5. Ao listar, as músicas aparecem na ordem armazenada.
 
 ---
@@ -68,9 +78,9 @@ Este é um tema bom para quem quer trabalhar com uma lista mais livre, sem obrig
 
 ### Ideia do Tema
 
-Você irá criar um pequeno controle de estoque. Cada produto será um nó da lista, e a lista deverá permanecer ordenada automaticamente pelo código do produto.
+Você irá criar um pequeno controle de estoque. Cada produto será um registro do vetor, e a lista deverá permanecer ordenada automaticamente pelo código do produto.
 
-Este tema é indicado para quem quer praticar inserção ordenada. Aqui, não basta inserir sempre no início ou no fim: o programa precisa encontrar a posição correta para manter a lista em ordem.
+Este tema é indicado para quem quer praticar inserção ordenada. Aqui, não basta inserir sempre no final: o programa precisa encontrar a posição correta e deslocar os elementos para abrir espaço.
 
 ### Campos do Registro
 
@@ -106,7 +116,7 @@ Isso demonstra que a lista está sendo organizada pela lógica de inserção, e 
 
 ### Ideia do Tema
 
-Você irá simular uma lista de triagem hospitalar. Cada paciente será um nó da lista. A ordem da lista deve considerar a gravidade do atendimento e, em caso de empate, a ordem de chegada.
+Você irá simular uma lista de triagem hospitalar. Cada paciente será um registro do vetor. A ordem da lista deve considerar a gravidade do atendimento e, em caso de empate, a ordem de chegada.
 
 Este é o tema mais desafiador da lista, porque exige uma regra de ordenação com dois critérios:
 
@@ -155,14 +165,14 @@ Senha 12 - Gravidade 3
 
 Independentemente do tema escolhido, o programa deve ter um menu interativo com opções numéricas e implementar:
 
-- `Inserir`: criar um novo nó e inserir na lista, respeitando a regra do tema.
+- `Inserir`: adicionar um registro na lista, respeitando a regra do tema.
 - `Buscar`: localizar um registro pelo campo chave (`id`, `codigo` ou `senha`) e mostrar todos os dados.
 - `Editar`: alterar campos não chave de um registro já existente.
-- `Excluir`: remover um registro pela chave e liberar a memória do nó removido.
+- `Excluir`: remover um registro pela chave e reorganizar o vetor.
 - `Listar todos`: exibir todos os registros na ordem atual da lista.
 - `Salvar CSV`: gravar os dados em arquivo CSV conforme a especificação.
 - `Carregar CSV`: ler o arquivo CSV ao iniciar e reconstruir a lista.
-- `Sair`: salvar quando necessário, liberar toda a memória e encerrar o programa.
+- `Sair`: salvar quando necessário e encerrar o programa.
 
 ---
 
@@ -170,16 +180,17 @@ Independentemente do tema escolhido, o programa deve ter um menu interativo com 
 
 Uma boa forma de desenvolver é seguir esta ordem:
 
-1. Defina a `struct` do registro e a `struct` do nó.
-2. Implemente a criação de um novo nó com `malloc`.
-3. Implemente a inserção simples.
-4. Implemente a listagem.
-5. Implemente a busca pela chave.
-6. Implemente edição e exclusão.
-7. Ajuste a inserção ordenada, se o tema exigir.
-8. Implemente salvar em CSV.
-9. Implemente carregar do CSV.
-10. Teste todos os casos, incluindo lista vazia e chave duplicada.
+1. Defina a `struct` do registro.
+2. Crie o vetor com `#define MAX 100`.
+3. Crie a variável `quantidade`.
+4. Implemente a inserção simples.
+5. Implemente a listagem.
+6. Implemente a busca pela chave.
+7. Implemente edição e exclusão.
+8. Ajuste a inserção ordenada, se o tema exigir.
+9. Implemente salvar em CSV.
+10. Implemente carregar do CSV.
+11. Teste todos os casos, incluindo lista vazia, lista cheia e chave duplicada.
 
 ---
 
@@ -197,19 +208,20 @@ id;titulo;artista;duracao;genero
 
 Extras só devem ser feitos depois que o básico estiver funcionando.
 
-- Lista duplamente encadeada com navegação reversa.
 - Estatísticas, como total de registros, duração média ou valor total em estoque.
 - Busca parcial por nome, título, artista ou produto.
 - Validação rigorosa de entradas.
 - Confirmação antes da exclusão de registros.
-- Opção para limpar toda a lista com liberação de memória.
+- Ordenações e filtros adicionais.
+- Personalização do terminal.
+- Implementação com alocação dinâmica e encadeamento, conforme a página de orientações de extra.
 
 ---
 
 ## Observações Importantes
 
-- Não use vetor estático para armazenar os registros.
-- Não deixe memória alocada sem liberação.
+- Trate o caso de lista cheia.
+- Trate o caso de lista vazia.
 - Não permita chave duplicada.
 - Teste inserção no início, no meio e no fim da lista.
 - Teste busca, edição, exclusão, salvamento e carregamento antes da entrega.

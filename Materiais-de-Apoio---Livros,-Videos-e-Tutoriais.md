@@ -1,8 +1,8 @@
 # Materiais de Apoio – Livros, Vídeos e Tutoriais
 
-Esta página reúne referências para revisar linguagem C, ponteiros, alocação dinâmica e estruturas de dados.
+Esta página reúne referências para revisar linguagem C, `struct`, vetores, arquivos, menus e estruturas de dados.
 
-Use estes materiais como apoio. Eles não substituem as aulas nem as orientações da Wiki, mas ajudam bastante quando surgir dúvida sobre ponteiros, `struct`, `malloc`, `free`, listas, pilhas ou filas.
+Use estes materiais como apoio. Eles não substituem as aulas nem as orientações da Wiki, mas ajudam bastante quando surgir dúvida sobre organização de código, vetores, pilhas, filas, CSV ou, para quem quiser fazer extra, alocação dinâmica e encadeamento.
 
 ---
 
@@ -20,19 +20,21 @@ Use estes materiais como apoio. Eles não substituem as aulas nem as orientaçõ
 Sugestões de canais e buscas:
 
 - Canal "Programe seu futuro" - Playlist "Estruturas de Dados em C".
-- Canal "De Aluno para Aluno" - Vídeos sobre `malloc` e `free`.
-- Canal "Linguagem C Programação" - Aulas sobre Listas Encadeadas, Pilhas e Filas.
-- Pesquisar por: "Lista encadeada em C explicação completa".
-- Pesquisar por: "Pilha dinâmica em C passo a passo".
-- Pesquisar por: "Fila circular encadeada em C".
-- Pesquisar por: "malloc e free em C exemplos".
-- Pesquisar por: "struct e ponteiros em C".
+- Canal "Linguagem C Programação" - Aulas sobre vetores, structs, pilhas e filas.
+- Pesquisar por: "struct em C exemplos".
+- Pesquisar por: "vetor de struct em C".
+- Pesquisar por: "pilha com vetor em C".
+- Pesquisar por: "fila circular com vetor em C".
+- Pesquisar por: "arquivos CSV em C".
+- Para extra: pesquisar por "malloc e free em C exemplos".
+- Para extra: pesquisar por "lista encadeada em C explicação completa".
 
 ---
 
 ## Artigos Online
 
-- GeeksforGeeks: Linked List, Stack, Queue em C.
+- GeeksforGeeks: Stack using array em C.
+- GeeksforGeeks: Queue using array em C.
 - TutorialsPoint: Data Structures Using C.
 - Documentação do GCC.
 - Referências sobre C99 e boas práticas de compilação com `-Wall` e `-pedantic`.
@@ -45,6 +47,6 @@ Sugestões de canais e buscas:
 - Teste uma operação por vez.
 - Use mensagens claras no menu.
 - Valide entradas antes de inserir dados na estrutura.
-- Sempre confira se cada `malloc` possui um `free` correspondente.
+- Teste estrutura vazia e estrutura cheia.
 - Explique seu código para outra pessoa; se você consegue explicar, provavelmente entendeu melhor.
 - Faça pequenos testes antes de juntar tudo no menu final.

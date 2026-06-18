@@ -1,18 +1,37 @@
-# Trabalho C – Filas Dinâmicas (FIFO e Circular)
+# Trabalho C – Filas Simples (FIFO e Circular)
 
 ## Visão Geral
 
-Neste trabalho, você deverá implementar filas dinâmicas em linguagem C. A fila é uma estrutura em que o primeiro elemento a entrar é o primeiro a sair. Esse comportamento é conhecido como **FIFO**, do inglês *First In, First Out*.
+Neste trabalho, você deverá implementar filas simples em linguagem C usando vetor de `struct`.
 
-Além da fila simples, este trabalho exige o uso de **fila circular encadeada**. Isso significa que a estrutura deve ser feita com nós ligados por ponteiros, e não com vetor circular.
+A fila é uma estrutura em que o primeiro elemento a entrar é o primeiro a sair. Esse comportamento é conhecido como **FIFO**, do inglês *First In, First Out*.
+
+Além da fila normal, este trabalho também utiliza **fila circular simples**. A fila circular reaproveita posições do vetor usando o operador de módulo.
+
+Modelo geral:
+
+```c
+#define MAX 100
+
+Registro fila[MAX];
+int inicio = 0;
+int fim = 0;
+int quantidade = 0;
+```
+
+Para avançar uma posição circularmente:
+
+```c
+fim = (fim + 1) % MAX;
+```
 
 O objetivo principal é praticar:
 
 - inserção no fim da fila;
 - remoção do início da fila;
 - consulta do próximo elemento;
-- controle de ponteiros `inicio` e `fim`;
-- fila circular encadeada;
+- controle de `inicio`, `fim` e `quantidade`;
+- fila circular com vetor;
 - atendimento por prioridade ou rotação;
 - salvamento e carregamento em CSV.
 
@@ -20,11 +39,11 @@ O objetivo principal é praticar:
 
 ## Antes de Escolher o Tema
 
-Este trabalho costuma ser o mais exigente, porque envolve mais cuidado com ponteiros e, em alguns temas, mais de uma fila.
+Este trabalho exige atenção com os índices do vetor, principalmente na fila circular.
 
 - Se você quer simular atendimento com duas filas e regra de prioridade, escolha **C1 - Atendimento Bancário**.
 - Se você quer um tema mais direto sobre prioridade, escolha **C2 - Fila de Impressão**.
-- Se você quer trabalhar com rotação real em fila circular, escolha **C3 - Escalonador de Processos (Round-Robin)**.
+- Se você quer trabalhar com rotação em fila circular, escolha **C3 - Escalonador de Processos (Round-Robin)**.
 
 Leia cada tema antes de decidir. A escolha deve considerar não apenas o assunto, mas também a estrutura exigida.
 
@@ -36,8 +55,8 @@ Leia cada tema antes de decidir. A escolha deve considerar não apenas o assunto
 
 Você irá simular um sistema de atendimento bancário com senhas normais e preferenciais. O programa deverá manter duas filas:
 
-- uma fila normal dinâmica simples;
-- uma fila preferencial circular encadeada.
+- uma fila normal simples para senhas normais;
+- uma fila circular simples para senhas preferenciais.
 
 Este tema é interessante porque combina duas estruturas e exige uma regra clara para decidir quem será atendido primeiro.
 
@@ -51,8 +70,8 @@ Este tema é interessante porque combina duas estruturas e exige uma regra clara
 
 ### Estruturas Exigidas
 
-- Fila normal dinâmica simples para senhas normais.
-- Fila preferencial circular encadeada para senhas preferenciais.
+- Fila normal simples para senhas normais.
+- Fila circular simples para senhas preferenciais.
 
 ### Regra de Atendimento
 
@@ -96,8 +115,8 @@ Este tema é uma boa escolha para quem quer implementar duas filas com uma regra
 
 ### Estruturas Exigidas
 
-- Fila normal dinâmica.
-- Fila prioritária circular encadeada.
+- Fila normal simples.
+- Fila circular simples para trabalhos prioritários.
 
 ### Regra de Atendimento
 
@@ -127,7 +146,7 @@ Próximo processado: contrato.pdf
 
 Você irá simular um escalonador de processos usando Round-Robin. Nesse modelo, cada processo recebe um pequeno tempo de execução chamado `quantum`. Se o processo não terminar nesse tempo, ele volta para o fim da fila circular.
 
-Este tema é uma boa escolha para quem quer entender melhor a utilidade prática da fila circular.
+Este tema é uma boa escolha para entender melhor a utilidade prática da fila circular.
 
 ### Campos do Registro
 
@@ -140,7 +159,7 @@ Este tema é uma boa escolha para quem quer entender melhor a utilidade prática
 
 ### Estrutura Exigida
 
-- Fila circular encadeada única.
+- Fila circular simples única.
 
 ### Funcionamento
 
@@ -149,7 +168,7 @@ O escalonador percorre a fila circular executando cada processo por um quantum f
 Depois da execução:
 
 - se o processo ainda tiver tempo restante, ele volta para a fila;
-- se o processo terminar, ele é removido e sua memória deve ser liberada.
+- se o processo terminar, ele é removido da fila.
 
 ### Operações Esperadas
 
@@ -183,22 +202,21 @@ O programa deve implementar:
 - `Salvar CSV`: gravar os dados atuais em arquivo.
 - `Carregar CSV`: reconstruir a fila a partir do arquivo.
 - Menu interativo com opções numéricas.
-- Liberação completa da memória antes de sair.
 
 ---
 
 ## Roteiro Sugerido de Implementação
 
-1. Implemente primeiro uma fila simples com `inicio` e `fim`.
-2. Teste enfileirar, desenfileirar e listar.
-3. Implemente a fila circular encadeada.
-4. Teste os casos de fila vazia, fila com um elemento e fila com vários elementos.
-5. Adapte a estrutura ao tema escolhido.
-6. Implemente busca e cancelamento.
-7. Implemente salvar em CSV.
-8. Implemente carregar do CSV.
-9. Teste a regra de atendimento ou rotação.
-10. Revise a liberação de memória.
+1. Defina a `struct` do registro.
+2. Implemente primeiro uma fila normal simples.
+3. Teste enfileirar, desenfileirar e listar.
+4. Implemente a fila circular simples com `inicio`, `fim` e `quantidade`.
+5. Teste os casos de fila vazia, fila cheia e fila com vários elementos.
+6. Adapte a estrutura ao tema escolhido.
+7. Implemente busca e cancelamento.
+8. Implemente salvar em CSV.
+9. Implemente carregar do CSV.
+10. Teste a regra de atendimento ou rotação.
 
 ---
 
@@ -221,13 +239,14 @@ senha;tipo;horario
 - Configuração da proporção de prioridade no menu.
 - Confirmação antes de cancelar senhas, processos ou trabalhos.
 - Relatório simples de atendimentos ou execuções realizadas.
+- Implementação com alocação dinâmica e encadeamento, conforme a página de orientações de extra.
 
 ---
 
 ## Observações Importantes
 
-- A fila circular deve ser encadeada, não baseada em vetor.
-- O último nó da fila circular deve apontar para o primeiro.
-- Ao remover elementos, atualize corretamente os ponteiros `inicio`, `fim` e os enlaces circulares.
-- Teste o comportamento quando a fila estiver vazia.
-- Teste também o caso em que a fila circular possui apenas um nó.
+- Trate fila cheia antes de enfileirar.
+- Trate fila vazia antes de desenfileirar.
+- Na fila circular, use módulo para avançar os índices.
+- Teste quando `fim` chega ao final do vetor e precisa voltar para o começo.
+- Teste também o caso em que a fila possui apenas um elemento.

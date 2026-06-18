@@ -1,10 +1,19 @@
-# Trabalho B – Pilhas Dinâmicas (LIFO)
+# Trabalho B – Pilhas Simples (LIFO)
 
 ## Visão Geral
 
-Neste trabalho, você deverá implementar uma **pilha dinâmica encadeada** em linguagem C. A pilha é uma estrutura em que o último elemento inserido é o primeiro a sair. Esse comportamento é conhecido como **LIFO**, do inglês *Last In, First Out*.
+Neste trabalho, você deverá implementar uma **pilha simples** em linguagem C usando vetor de `struct` e uma variável `topo`.
 
-Todos os elementos da pilha devem ser nós alocados dinamicamente com `malloc` e liberados com `free`. Não é permitido implementar a pilha usando vetor.
+A pilha é uma estrutura em que o último elemento inserido é o primeiro a sair. Esse comportamento é conhecido como **LIFO**, do inglês *Last In, First Out*.
+
+Modelo geral:
+
+```c
+#define MAX 100
+
+Registro pilha[MAX];
+int topo = -1;
+```
 
 O objetivo principal é praticar:
 
@@ -12,7 +21,7 @@ O objetivo principal é praticar:
 - remoção do topo (`pop`);
 - consulta do topo sem remover (`peek`);
 - listagem do topo até a base;
-- manipulação de uma ou mais pilhas;
+- controle de pilha cheia e pilha vazia;
 - salvamento e carregamento em arquivo CSV.
 
 ---
@@ -22,7 +31,7 @@ O objetivo principal é praticar:
 Todos os temas trabalham com pilha, mas cada um tem uma proposta diferente.
 
 - Se você quer um tema mais visual e parecido com ações de navegador, escolha **B1 - Histórico de Navegação Web**.
-- Se você quer um tema mais direto, com uma pilha única e operações bem clássicas, escolha **B2 - Chamadas de Emergência**.
+- Se você quer um tema mais direto, com uma pilha única e operações clássicas, escolha **B2 - Chamadas de Emergência**.
 - Se você quer praticar remoção de item do meio usando pilha auxiliar, escolha **B3 - Bandeja de E-mails Não Lidos**.
 
 O mais importante é conseguir demonstrar que a lógica LIFO está sendo respeitada.
@@ -33,7 +42,7 @@ O mais importante é conseguir demonstrar que a lógica LIFO está sendo respeit
 
 ### Ideia do Tema
 
-Você irá simular o funcionamento básico dos botões de voltar e avançar de um navegador. Para isso, o programa deverá usar duas pilhas:
+Você irá simular o funcionamento básico dos botões de voltar e avançar de um navegador. Para isso, o programa deverá usar duas pilhas simples:
 
 - uma pilha para o histórico de páginas visitadas;
 - uma pilha para as páginas disponíveis para avançar.
@@ -160,22 +169,21 @@ O programa deve implementar:
 - `Salvar CSV`: gravar os dados atuais em arquivo.
 - `Carregar CSV`: reconstruir a pilha a partir do arquivo.
 - Menu interativo com opções numéricas.
-- Liberação completa da memória antes de sair.
 
 ---
 
 ## Roteiro Sugerido de Implementação
 
-1. Defina a `struct` do registro e a `struct` do nó.
-2. Crie a função `push`.
-3. Crie a função `pop`.
-4. Crie a função `peek`.
-5. Crie a função de listagem.
-6. Implemente o menu.
-7. Adicione validações para pilha vazia.
-8. Implemente salvar em CSV.
-9. Implemente carregar do CSV preservando a ordem correta.
-10. Teste operações repetidas de empilhar e desempilhar.
+1. Defina a `struct` do registro.
+2. Crie o vetor da pilha com `#define MAX 100`.
+3. Crie a variável `topo`, iniciando com `-1`.
+4. Crie a função `push`.
+5. Crie a função `pop`.
+6. Crie a função `peek`.
+7. Crie a função de listagem.
+8. Implemente o menu.
+9. Adicione validações para pilha cheia e pilha vazia.
+10. Implemente salvar e carregar do CSV preservando a ordem correta.
 
 ---
 
@@ -196,13 +204,13 @@ protocolo;local;tipo;horario
 - Contagem de elementos atualmente na pilha.
 - Confirmação antes de limpar pilhas inteiras.
 - Exportação de relatório simples em `.txt`.
+- Implementação com alocação dinâmica e encadeamento, conforme a página de orientações de extra.
 
 ---
 
 ## Observações Importantes
 
-- A pilha deve ser encadeada, não baseada em vetor.
-- Ao remover elementos, libere os nós com `free`.
+- Trate pilha cheia antes de `push`.
 - Trate pilha vazia antes de `pop` e `peek`.
 - No carregamento CSV, preserve a ordem correta da pilha.
 - Evite duplicidade nos campos de identificação quando o tema exigir.
